@@ -96,6 +96,23 @@ func _enter_debug_stage() -> void:
 	var target := raw.uri_decode()
 	if target == "cover" or target == "gallery" or _stages.has(target):
 		_show_stage(target)
+		_snap_debug_stage_visuals(target)
+
+# 預覽跳頁時直接補上動畫最終狀態，避免嵌入瀏覽器 rAF 節流時停在半透明中途
+func _snap_debug_stage_visuals(target: String) -> void:
+	if _scroll_frame:
+		_scroll_frame.set_unroll_progress(1.0)
+	if target == "reward":
+		if _rw_cert:
+			_rw_cert.modulate.a = 1.0
+			_rw_cert.scale = Vector2.ONE
+		if _rw_stamp:
+			_rw_stamp.modulate.a = 1.0
+			_rw_stamp.scale = Vector2.ONE
+	if _stage_ink_targets.has(target):
+		for ctrl in (_stage_ink_targets[target] as Array):
+			if ctrl is CanvasItem and ctrl.material is ShaderMaterial:
+				(ctrl.material as ShaderMaterial).set_shader_parameter("progress", 1.0)
 
 func _build_root_layout() -> void:
 	var bg := ColorRect.new()
