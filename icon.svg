@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="22" fill="#1a1512"/>
+  <rect x="12" y="12" width="104" height="104" rx="14" fill="#e6d5b8" stroke="#5d4037" stroke-width="4"/>
+  <circle cx="64" cy="64" r="34" fill="#8b2635" stroke="#d4af37" stroke-width="3"/>
+  <text x="64" y="75" font-size="34" font-family="serif" font-weight="bold" fill="#e6d5b8" text-anchor="middle">媽閣</text>
+</svg>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>媽閣廟尋蹤 · 兌換成功</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at top, #3b261c 0%, #1d120d 72%, #120b08 100%);
+      color: #2f1e16;
+      font-family: "Kaiti TC", "DFKai-SB", "STKaiti", "PingFang TC", "Noto Serif TC", serif;
+    }
+    .scroll {
+      width: 100%;
+      max-width: 380px;
+      background: linear-gradient(180deg, #fffcf3 0%, #f4e6c9 100%);
+      border: 3px solid #d4af37;
+      border-radius: 14px;
+      padding: 28px 22px 26px;
+      text-align: center;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), inset 0 0 28px rgba(212, 175, 55, 0.22);
+      animation: fadeUp 0.5s ease-out both;
+    }
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.16em;
+      color: #7c5b43;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: 0.22em;
+      color: #8b2635;
+      margin-bottom: 20px;
+      padding-left: 0.22em;
+    }
+    .stamp {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 20px;
+      background: rgba(184, 41, 51, 0.94);
+      border: 3px solid #f5d08a;
+      border-radius: 10px;
+      color: #fff7e8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      line-height: 1.25;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      transform: rotate(-8deg);
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.45), 0 8px 18px rgba(0, 0, 0, 0.25);
+      animation: stampSlam 0.48s cubic-bezier(0.22, 1.4, 0.36, 1) 0.25s both;
+    }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.8), transparent);
+      margin: 14px 0 18px;
+    }
+    .shop {
+      font-size: 20px;
+      font-weight: bold;
+      color: #3d2417;
+      margin-bottom: 8px;
+    }
+    .note {
+      font-size: 15px;
+      color: #5b4032;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+    .meta {
+      font-size: 13px;
+      color: #836b58;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+    .code {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #d4af37;
+      background: rgba(212, 175, 55, 0.12);
+      color: #6f4e16;
+      font-family: ui-monospace, Menlo, monospace;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes stampSlam {
+      from { opacity: 0; transform: rotate(-14deg) scale(1.9); }
+      to { opacity: 1; transform: rotate(-8deg) scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <main class="scroll">
+    <div class="eyebrow">◆ 終卷 · 紀念品領取 ◆</div>
+    <h1>兌換成功</h1>
+    <div class="stamp">已兌<br />換</div>
+    <div class="divider"></div>
+    <div class="shop">❖ guli 咖啡（故里咖啡）❖</div>
+    <p class="note">請向店員出示此畫面領取紀念品<br />地址：澳門大關斜巷23號地下B</p>
+    <div class="meta">
+      <div id="redeem-date"></div>
+      <div class="code">MGM-GULI-2026</div>
+    </div>
+  </main>
+  <script>
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    document.getElementById('redeem-date').textContent =
+      `核銷時間：${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  </script>
+</body>
+</html>

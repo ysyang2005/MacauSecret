@@ -1,0 +1,12 @@
+# Godot 匯入快取與暫存
+.godot/
+
+# 本機壓縮包備份
+build/*.zip
+
+# macOS
+.DS_Store
+
+# 暫存檔
+*.tmp
+*.log
