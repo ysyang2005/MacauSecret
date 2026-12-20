@@ -1883,7 +1883,11 @@ func _build_redeemed_stage() -> Control:
 	c_vb.add_child(_redeemed_date_lbl)
 	c_vb.add_child(UITheme.make_label("MGM-GULI-2026", 13, UITheme.COL_MUTED, true))
 
-	vb.add_child(_make_back_button("gift"))
+	var back_reward_btn := UITheme.make_ancient_button("← 返回結算頁", Color(0.36, 0.25, 0.21, 0.55), UITheme.COL_PAPER, 18)
+	back_reward_btn.custom_minimum_size = Vector2(150, 36)
+	back_reward_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	back_reward_btn.pressed.connect(func(): _show_stage("reward"))
+	vb.add_child(back_reward_btn)
 
 	var cover_btn := UITheme.make_ancient_button("回到開端", Color(0, 0, 0, 0), Color("#6d5648"), 4)
 	cover_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
